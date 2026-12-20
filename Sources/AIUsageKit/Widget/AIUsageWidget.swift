@@ -269,24 +269,12 @@ public struct AIUsageWidgetView: View {
         } else {
             let shown = showingAll ? entry.usage : Array(headline.map { [$0] } ?? [])
 
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(alignment: .top, spacing: 16) {
-                    ForEach(shown) { usage in
-                        AIUsageColumn(usage: usage, display: display)
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-
-                // The oldest of the readings on screen: with one assistant's fetch failed and its
-                // cached figures standing in, that is the one worth knowing the age of.
-                if let read = entry.usage.map(\.fetched).min() {
-                    Text(updated: read)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
+            HStack(alignment: .top, spacing: 16) {
+                ForEach(shown) { usage in
+                    AIUsageColumn(usage: usage, display: display)
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
     }
 
